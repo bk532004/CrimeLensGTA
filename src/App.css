@@ -1,0 +1,112 @@
+#root { min-height: 100vh; }
+.app-shell { min-height: 100vh; }
+.topbar { background: #12243e; color: #fff; border-bottom: 3px solid #3c82d5; }
+.topbar-inner { max-width: 1510px; margin: auto; padding: 17px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand-mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; background: #2873c7; }
+.brand strong { display: block; font-size: 21px; letter-spacing: -.6px; line-height: 1.2; }
+.brand strong span { color: #a6d3ff; }
+.brand small { display: block; color: #b8c7da; font-size: 11px; letter-spacing: .18px; margin-top: 3px; }
+.server-status { display: flex; align-items: center; gap: 7px; padding: 7px 11px; color: #e4eaf3; border: 1px solid #44556d; border-radius: 8px; font-size: 12px; white-space: nowrap; }
+.status-dot { height: 8px; width: 8px; border-radius: 50%; background: #d9a95e; }
+.is-online .status-dot { background: #57d4a2; box-shadow: 0 0 0 3px #57d4a222; }
+.dashboard { max-width: 1510px; margin: auto; padding: 30px 32px 24px; }
+.page-heading { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 22px; }
+.section-context { margin: 0; color: #65778e; font-size: 13px; font-weight: 500; }
+h1 { margin: 3px 0 0; font-size: clamp(28px, 3vw, 39px); line-height: 1.15; letter-spacing: -1.35px; color: #172a43; }
+.filters { display: flex; gap: 12px; align-items: flex-end; width: min(100%, 610px); }
+.filters label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: #51637a; font-weight: 650; min-width: 100px; }
+.filters .offence-filter { flex: 1; min-width: 0; }
+.filters select { width: 100%; padding: 11px 12px; border: 1px solid #d6dee9; background: #fff; border-radius: 8px; color: #253b56; font-size: 13px; font-weight: 500; max-width: 100%; }
+.selection-caption { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; color: #5e7187; font-size: 12px; }
+.selection-caption span:first-child { color: #2d4c6d; font-weight: 650; }
+.stats-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-bottom: 19px; }
+.stat-card, .panel { background: #fff; border: 1px solid #e0e6ef; border-radius: 12px; box-shadow: 0 3px 12px #20395608; }
+.stat-card { padding: 20px; }
+.stat-label { display: flex; align-items: center; gap: 8px; color: #556a84; font-size: 13px; font-weight: 600; }
+.stat-label svg { color: #427fc3; }
+.stat-card strong { display: block; color: #142e50; font-size: clamp(25px, 3vw, 35px); letter-spacing: -.9px; font-variant-numeric: tabular-nums; line-height: 1.15; margin-top: 13px; overflow-wrap: anywhere; }
+.stat-card p { font-size: 12px; color: #748399; margin: 7px 0 0; }
+.analysis-grid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 18px; align-items: start; }
+.panel { min-width: 0; padding: 19px; }
+.panel-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 15px; }
+.panel-heading h2 { font-size: 17px; line-height: 1.3; letter-spacing: -.2px; color: #233951; margin: 0; display: flex; gap: 8px; align-items: center; }
+.panel-heading h2 svg { color: #467bc1; flex: 0 0 auto; }
+.panel-heading p { font-size: 12px; color: #6a7d93; margin: 5px 0 0; }
+.map-frame { position: relative; border-radius: 9px; overflow: hidden; border: 1px solid #e0e7ef; }
+.crime-map { height: 340px; width: 100%; background: #eaf0f6 !important; font-family: inherit; }
+.map-reset { position: absolute; z-index: 1000; top: 10px; right: 10px; display: flex; align-items: center; gap: 6px; background: #fff; color: #294968; border: 1px solid #cfd9e6; border-radius: 6px; padding: 7px 9px; font-size: 12px; box-shadow: 0 1px 3px #23395118; }
+.leaflet-container .leaflet-tooltip { color: #20374f; border: 1px solid #d1dce8; border-radius: 6px; font-weight: 600; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 7px 13px; margin-top: 13px; }
+.legend-item { display: flex; align-items: center; gap: 5px; }
+.legend-item span { width: 15px; height: 11px; border: 1px solid #00000013; border-radius: 3px; }
+.legend-item small { font-size: 10px; color: #52647a; }
+.map-note { margin: 10px 0 0; line-height: 1.5; color: #728097; font-size: 11px; }
+.chart-wrap { height: 331px; width: 100%; min-width: 0; }
+.series-legend { display: flex; gap: 10px 14px; flex-wrap: wrap; padding: 9px 0 1px; }
+.series-legend span { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #51647c; }
+.series-legend i, .service-button i { display: inline-block; flex: 0 0 10px; width: 10px; height: 10px; border-radius: 50%; }
+.small-button { padding: 6px 10px; color: #285e9c; background: #f4f8fc; border: 1px solid #cbdced; border-radius: 7px; font-size: 12px; white-space: nowrap; }
+.empty-map,.empty-chart { min-height: 320px; border: 1px dashed #d8e0eb; border-radius: 8px; background: #f7f9fc; display: grid; place-items: center; color: #657991; text-align: center; padding: 15px; }
+.table-panel { margin-top: 18px; }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; min-width: 510px; }
+thead th { color: #5a6e86; font-size: 11px; text-align: left; background: #f3f6fa; font-weight: 700; white-space: nowrap; padding: 12px 14px; border-bottom: 1px solid #e4ebf2; }
+tbody td { padding: 12px 14px; border-bottom: 1px solid #edf1f6; color: #293e57; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover, .active-row { background: #f2f7fd; }
+.numeric { text-align: right; }
+.service-button { display: inline-flex; align-items: center; gap: 9px; border: 0; background: none; padding: 1px; color: #253e59; font-weight: 650; }
+.service-button:hover { text-decoration: underline; }
+.increase { color: #a03446; font-weight: 600; }
+.decrease { color: #127557; font-weight: 600; }
+.muted { font-size: 11px; color: #73859a; }
+.empty-table { text-align: center; color: #697c94; }
+.data-footer { color: #63758a; border-top: 1px solid #dfe6ef; margin-top: 22px; padding: 15px 0; font-size: 11px; }
+.data-footer strong { color: #394f68; }
+.data-footer p { margin: 5px 0; max-width: 1150px; line-height: 1.6; }
+.error-banner { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: #8b3543; background: #fff0f1; border: 1px solid #efc4ca; border-radius: 9px; padding: 13px 15px; margin-bottom: 15px; font-size: 13px; }
+.error-banner p { margin: 4px 0 0; }
+.error-banner button { background: #fff; color: #8b3543; border: 1px solid #e8bac2; padding: 6px 12px; border-radius: 6px; }
+@media (max-width: 1050px) {
+  .page-heading { flex-wrap: wrap; }
+  .filters { width: 100%; max-width: 100%; }
+  .analysis-grid { grid-template-columns: minmax(0,1fr); }
+  .chart-wrap { height: 300px; }
+}
+@media (max-width: 640px) {
+  .dashboard { padding: 20px 12px; }
+  .topbar-inner { padding: 13px 12px; }
+  .brand strong { font-size: 18px; }
+  .brand small { font-size: 10px; }
+  .brand-mark { width: 36px; height: 36px; }
+  .server-status { font-size: 10px; gap: 5px; padding: 6px; }
+  .filters { flex-wrap: wrap; }
+  .filters .offence-filter { min-width: 185px; }
+  .stats-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .stat-card,.panel { padding: 15px; }
+  .crime-map { height: 300px; }
+  .selection-caption { font-size: 11px; }
+  .panel-heading { flex-wrap: wrap; }
+}
+
+/* Larger local choropleth and balanced chart, without external map tiles. */
+.analysis-grid { grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); }
+.crime-map { height: 475px; background: #e9f0f7 !important; }
+.chart-wrap { height: 466px; }
+.crime-map-label { pointer-events: none !important; background: transparent; border: 0; display: grid; place-items: center; }
+.crime-map-label-text { pointer-events: none; display: block; padding: 3px 7px; border-radius: 5px; border: 1px solid #cedbec; background: #ffffffed; color: #17334f; box-shadow: 0 1px 3px #23395120; font-size: 12px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.export-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 2px 0 14px; color: #63758a; font-size: 12px; }
+.export-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.export-button { display: inline-flex; align-items: center; gap: 6px; padding: 9px 11px; }
+.export-button:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width: 1050px) {
+  .analysis-grid { grid-template-columns: minmax(0, 1fr); }
+  .crime-map { height: 450px; }
+  .chart-wrap { height: 340px; }
+}
+@media (max-width: 640px) {
+  .crime-map { height: 350px; }
+  .chart-wrap { height: 300px; }
+  .crime-map-label-text { font-size: 10px; padding: 2px 4px; }
+}

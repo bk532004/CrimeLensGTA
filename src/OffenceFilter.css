@@ -1,0 +1,50 @@
+.filters.filters-with-search { width: min(100%, 790px); align-items: flex-start; }
+.filters .offence-picker {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(130px, .9fr) minmax(170px, 1.1fr);
+  gap: 6px 12px;
+  align-items: end;
+}
+.filters .offence-picker label { min-width: 0; width: 100%; }
+.offence-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #d6dee9;
+  background: white;
+  border-radius: 8px;
+  color: #253b56;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 0;
+}
+.offence-search-input::placeholder { color: #8492a4; font-weight: 400; }
+.offence-search-input:focus, .offence-picker select:focus { outline: 2px solid #8cb9ed; outline-offset: 1px; }
+.offence-select-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 5px; }
+.offence-match-count { color: #748399; font-size: 11px; font-weight: 400; white-space: nowrap; }
+.offence-no-match { grid-column: 1 / -1; color: #725126; font-size: 11px; margin: 0; }
+@media (max-width: 1050px) {
+  .filters.filters-with-search { width: 100%; }
+}
+@media (max-width: 640px) {
+  .filters.filters-with-search { flex-wrap: wrap; }
+  .filters .offence-picker { flex-basis: 100%; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+
+/* Search suggestions stay above the dashboard and Leaflet panes. */
+.offence-search-wrap { position: relative; min-width: 0; z-index: 1100; }
+.offence-suggestions { position: absolute; z-index: 1101; left: 0; top: calc(100% + 6px); width: max(100%, 320px); max-width: min(100vw - 28px, 540px); border: 1px solid #cbd8e7; border-radius: 9px; background: #fff; box-shadow: 0 12px 28px #18334f26; overflow: hidden; }
+.offence-suggestion-list { max-height: 300px; overflow-y: auto; }
+.offence-suggestion { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 12px; color: #253b56; font-size: 13px; cursor: pointer; border-bottom: 1px solid #eef1f5; line-height: 1.4; }
+.offence-suggestion span { overflow-wrap: anywhere; }
+.offence-suggestion small { font-size: 11px; color: #63758b; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.offence-suggestion.is-highlighted, .offence-suggestion:hover { background: #e8f2ff; color: #1c5089; }
+.offence-suggestion[aria-selected="true"] { font-weight: 650; }
+.offence-empty-suggestions { padding: 12px; font-size: 13px; color: #63758b; }
+.offence-suggestion-footer { padding: 8px 12px; background: #f4f7fb; color: #62758b; font-size: 11px; }
+@media (max-width: 640px) {
+  .offence-suggestions { width: 100%; max-width: 100%; }
+}

@@ -1,0 +1,85 @@
+.crime-ai-panel { margin-top: 18px; scroll-margin-top: 18px; }
+.crime-ai-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.crime-ai-title-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.crime-ai-icon { flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; background: #e7f0fb; color: #2d68b1; }
+.crime-ai-heading h2 { color: #233951; font-size: 19px; letter-spacing: -.3px; margin: 0; }
+.crime-ai-heading p { color: #63778d; font-size: 13px; margin: 5px 0 0; }
+.crime-ai-local { display: inline-flex; gap: 7px; align-items: center; padding: 7px 10px; border-radius: 7px; border: 1px solid #d7e4f2; background: #f5f8fc; color: #315d91; font-size: 12px; white-space: nowrap; }
+.crime-ai-local > span { width: 8px; height: 8px; border-radius: 50%; background: #487fc0; }
+.crime-ai-context { display: grid; gap: 5px; padding: 12px 14px; border: 1px solid #e2eaf4; border-left: 3px solid #4e83c1; border-radius: 7px; background: #f6f9fd; color: #2d4c6d; font-size: 13px; }
+.crime-ai-context strong { font-size: 12px; }
+.crime-ai-context small { font-size: 11px; color: #657a93; }
+.crime-ai-form { display: flex; flex-direction: column; gap: 7px; margin-top: 16px; }
+.crime-ai-form label { font-weight: 650; font-size: 13px; color: #314b68; }
+.crime-ai-form textarea { width: 100%; min-height: 86px; resize: vertical; padding: 11px 13px; border: 1px solid #cfdbe9; border-radius: 8px; background: #fff; font: inherit; font-size: 14px; line-height: 1.5; color: #233951; box-sizing: border-box; }
+.crime-ai-form textarea:focus { outline: 2px solid #8cb9ed; outline-offset: 1px; }
+.crime-ai-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.crime-ai-count { color: #71839a; font-size: 11px; }
+.crime-ai-submit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; border: 1px solid #225fa4; background: #286bbb; color: #fff; font-weight: 650; padding: 11px 17px; font-size: 13px; }
+.crime-ai-submit:not(:disabled):hover { background: #205b9f; }
+.crime-ai-panel button:disabled { opacity: .55; cursor: not-allowed; }
+.crime-ai-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 14px 0 4px; }
+.crime-ai-examples > span { color: #63758b; font-weight: 600; font-size: 12px; }
+.crime-ai-examples button { font-size: 12px; border: 1px solid #dbe5f1; border-radius: 7px; color: #315d91; background: #f5f8fc; padding: 7px 10px; text-align: left; }
+.crime-ai-examples button:not(:disabled):hover { background: #eaf2fc; }
+.crime-ai-progress { color: #315d91; font-size: 13px; margin: 16px 0; }
+.crime-ai-spin { animation: crime-ai-spin .9s linear infinite; }
+@keyframes crime-ai-spin { to { transform: rotate(360deg); } }
+.crime-ai-error { background: #fff0f1; color: #8b3543; border: 1px solid #efc4ca; border-radius: 8px; padding: 12px; margin-top: 14px; font-size: 13px; }
+.crime-ai-result { margin-top: 17px; padding: 16px; background: #f8fafd; border: 1px solid #d9e4f0; border-radius: 10px; }
+.crime-ai-result-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.crime-ai-result-top strong { font-size: 15px; color: #233951; }
+.crime-ai-result-top p { font-size: 12px; color: #657a93; margin: 4px 0 0; }
+.crime-ai-submitted { font-size: 13px; font-weight: 650; color: #2b4a6b; margin: 14px 0 9px; overflow-wrap: anywhere; }
+.crime-ai-answer-text { color: #293e57; font-size: 14px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.crime-ai-source { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #507090; border-top: 1px solid #e1e8f1; margin-top: 16px; padding-top: 12px; }
+.crime-ai-source svg { flex: 0 0 auto; }
+.crime-ai-evidence { margin-top: 12px; font-size: 12px; color: #315d91; }
+.crime-ai-evidence summary { cursor: pointer; font-weight: 650; padding: 5px 0; }
+.crime-ai-evidence-scroll { max-height: 330px; overflow: auto; margin-top: 9px; background: white; border: 1px solid #e1e8f1; border-radius: 7px; }
+.crime-ai-evidence-scroll th { position: sticky; top: 0; z-index: 1; }
+.crime-ai-note { color: #657a93; line-height: 1.5; font-size: 11px; margin: 12px 0 0; }
+@media (max-width: 640px) {
+  .crime-ai-title-group { align-items: flex-start; }
+  .crime-ai-heading h2 { font-size: 17px; }
+  .crime-ai-result { padding: 12px; }
+  .crime-ai-actions { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crime-ai-spin { animation: none; }
+}
+
+.crime-ai-resolved { margin-top: 14px; padding: 11px 13px; background: #eaf3fb; border: 1px solid #d5e5f5; border-radius: 8px; display: grid; gap: 7px; color: #274b6e; font-size: 12px; }
+.crime-ai-categories { display: flex; flex-wrap: wrap; gap: 6px; }
+.crime-ai-categories span { background: #fff; border: 1px solid #d7e5f2; border-radius: 6px; padding: 6px 9px; font-weight: 600; overflow-wrap: anywhere; }
+.crime-ai-resolved small { color: #4c6681; line-height: 1.5; }
+.crime-ai-facts { margin-top: 18px; }
+.crime-ai-facts h3 { margin: 0 0 4px; font-size: 14px; color: #233951; }
+.crime-ai-facts p { font-size: 12px; color: #657a93; margin: 0 0 9px; }
+.crime-ai-facts-scroll { overflow: auto; background: #fff; border: 1px solid #e1e8f1; border-radius: 7px; }
+.crime-ai-facts-scroll table, .crime-ai-evidence-scroll table { min-width: 680px; }
+
+.public-context-row { display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap }
+.public-context-row strong { display:block;margin-bottom:4px }
+.public-analysis-form { gap:14px }
+.public-analysis-grid { display:grid;grid-template-columns:minmax(0,2fr) minmax(105px,1fr) minmax(105px,1fr);gap:12px;align-items:end }
+.public-analysis-grid label { display:flex;flex-direction:column;gap:5px;min-width:0 }
+.public-analysis-grid select { padding:11px 12px;border:1px solid #d6dee9;border-radius:8px;background:white;color:#253b56;font:inherit;min-width:0;width:100% }
+.public-analysis-fieldset { margin:0;min-width:0;border:1px solid #dbe5f1;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:12px }
+.public-analysis-fieldset legend { font-size:13px;font-weight:650;color:#314b68;padding:0 6px }
+.public-analysis-offence { display:flex;align-items:center;gap:10px;min-width:0 }
+.public-analysis-offence .public-analysis-picker { flex:1;min-width:0;width:100% }
+.public-analysis-offence .small-button { align-self:flex-end;display:flex;align-items:center;padding:10px }
+.public-add { display:inline-flex;align-items:center;gap:5px;align-self:flex-start }
+.public-service-options { display:flex;flex-wrap:wrap;gap:8px 18px }
+.public-service-options label { display:inline-flex;align-items:center;gap:6px;padding:4px 0 }
+.public-service-options input { accent-color:#286bbb;width:16px;height:16px }
+.crime-ai-result .crime-ai-answer-text { margin-top:14px }
+.data-footer a { color:#285e9c;text-decoration:underline;text-underline-offset:2px }
+@media(max-width:640px) {
+ .public-analysis-grid { grid-template-columns:1fr 1fr }
+ .public-analysis-grid label:first-child { grid-column:1/-1 }
+ .public-analysis-offence { align-items:flex-end }
+ .public-analysis-offence .offence-picker { display:grid;grid-template-columns:minmax(0,1fr) }
+ .crime-ai-actions { flex-wrap:wrap }
+}
