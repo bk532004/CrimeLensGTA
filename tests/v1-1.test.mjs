@@ -143,7 +143,7 @@ test('worker rejects malformed, incomplete and refused model output; clarificati
   assert.deepEqual(plan.offence_codes,[])
   assert(!('text' in plan))
 })
-test('SQLite quota persists and enforces visitor/day/lifetime caps atomically',()=>{
+test('SQLite quota permits unlimited daily attempts and atomically enforces lifetime and replay caps',()=>{
   const db=new DatabaseSync(':memory:')
   const storage={sql:{exec:(sql,...args)=>{
     const st=db.prepare(sql)
@@ -151,14 +151,19 @@ test('SQLite quota persists and enforces visitor/day/lifetime caps atomically',(
   }},transactionSync(fn){db.exec('BEGIN');try{const v=fn();db.exec('COMMIT');return v}catch(e){db.exec('ROLLBACK');throw e}}}
   initQuota(storage)
   const day='2026-12-20'
-  assert.equal(LIMITS.visitorDaily,3)
-  for(let i=0;i<LIMITS.visitorDaily;i++) assert(reserveQuota(storage,day,'a','token'+i))
-  assert(!reserveQuota(storage,day,'a','other-a'))
+  assert.equal(LIMITS.visitorDaily, Infinity)
+  assert.equal(LIMITS.daily, Infinity)
+  assert.equal(LIMITS.lifetime, 300)
+  // A single visitor on a single day may exceed BOTH former caps.
+  for(let i=0;i<40;i++) assert(reserveQuota(storage,day,'a','token'+i))
+  assert.equal(db.prepare("SELECT count FROM counters WHERE id=?").get('day:'+day).count,40)
+  assert.equal(db.prepare("SELECT count FROM counters WHERE id=?").get('visitor:'+day+':a').count,40)
+  // Replayed token cannot reserve another paid attempt, even from another visitor.
   assert(!reserveQuota(storage,day,'another','token0'))
-  for(let i=LIMITS.visitorDaily;i<LIMITS.daily;i++) assert(reserveQuota(storage,day,'visitor'+i,'token'+i))
-  assert(!reserveQuota(storage,day,'new','new-token'))
   initQuota(storage)
-  for(let i=LIMITS.daily;i<LIMITS.lifetime;i++) assert(reserveQuota(storage,'next-day-'+i,'new','token'+i))
+  // Reinitializing storage must NOT reset the existing lifetime counter.
+  for(let i=40;i<LIMITS.lifetime;i++) assert(reserveQuota(storage,day,'a','token'+i))
+  assert(!reserveQuota(storage,day,'a','new-token'))
   assert(!reserveQuota(storage,'future-day','new','future-token'))
   assert.equal(db.prepare("SELECT count FROM counters WHERE id='lifetime'").get().count,LIMITS.lifetime)
   db.close()

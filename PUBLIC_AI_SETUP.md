@@ -131,7 +131,7 @@ Try this valid question once:
 - Compare motor vehicle theft and fraud in Toronto in 2025. Expected 239.8 and 453.94 per 100k; two evidence rows.
 - What was Toronto's crime rate in 2010? Expected clarification, not fabricated statistics.
 
-These use up to three daily AI attempts from your network, even if the API fails. Avoid exhausting the allowance while testing. If the old trial already used three requests today, wait until the next UTC day. The free statistics don't count against AI quotas.
+These use the shared lifetime AI allowance, even if the API fails; there are no daily restrictions. Avoid exhausting the shared allowance while testing. The free statistics don't count against AI quotas.
 
 To test server-side rejection without using the AI allowance (in PowerShell):
 ```powershell
@@ -146,7 +146,7 @@ Expect 403 (invalid verification), never 200. A 503 means verification or config
 
 ## Budget, abuse prevention and emergency stop
 
-- Maximum 3 attempts per connecting-IP hash per UTC day, 30 across all visitors per UTC day, and 300 lifetime reservations across the existing ledger, including your earlier pilot. Shared network IPs share their allowance.
+- No restrictions per network or per day. The shared 300 lifetime reservation ceiling across the existing ledger remains, including earlier pilot attempts. The ledger continues counting daily and daily network-hash usage for diagnostics; those counters are not individual people and no longer block requests.
 - Verification must succeed with the expected hostname/action before reserving quota. A hashed redeemed token is atomically recorded with the reservation, blocking concurrent reuse even if Turnstile redemption state has not propagated.
 - One paid model request per reservation; failed API attempts still count. No automatic retries. The pre-existing model/payload settings are preserved. Costs depend on the actual model and token use; a request cap is not a guaranteed dollar cap. Keep a dedicated project/key and auto-recharge off, monitor the balance and usage, and don't treat budget alerts as an enforceable spending ceiling.
 - To disable paid AI immediately for new requests, revoke the OpenAI project key or delete the Worker OPENAI_API_KEY secret. A request already in flight may finish. To hide the form, clear turnstileSiteKey in ai-config.json and push a new build. The dashboard and free analyst continue to work.

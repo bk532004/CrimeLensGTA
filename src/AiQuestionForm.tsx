@@ -151,7 +151,7 @@ export default function AiQuestionForm({ year, violation, selectedService, offen
         </div>
         <button className="crime-ai-submit" type="submit" disabled={!ready || busy || !question.trim() || !token}><Send size={16}/>{busy?'Interpreting…':'Interpret question'}</button>
       </div>
-      <small>{question.length}/{QUESTION_LIMIT} characters. Up to 3 AI attempts per network per UTC day, subject to shared availability. Enter only public aggregate-statistics questions. Your question and dashboard context are sent to OpenAI; Cloudflare Turnstile helps prevent abuse. Manual analysis is always available.</small>
+      <small>{question.length}/{QUESTION_LIMIT} characters. No daily AI request limit; subject to the shared pilot allowance. Enter only public aggregate-statistics questions. Your question and dashboard context are sent to OpenAI; Cloudflare Turnstile helps prevent abuse. Manual analysis is always available.</small>
     </form>
     {error && <p className="crime-ai-error" role="alert">{error}</p>}
     {resolved && <div className="crime-ai-resolved" aria-live="polite">

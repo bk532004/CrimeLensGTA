@@ -66,7 +66,7 @@ The GeoJSON supplied by the project owner was rebuilt from the original download
 
 ## Public AI availability and privacy
 
-No visitor account or access code is required. Turnstile verification is required on the server for each AI request. At most three paid attempts per connecting-IP hash per UTC day, 30 total attempts per UTC day, and 300 lifetime attempts share the existing persistent quota ledger, including earlier pilot attempts. Shared IP addresses share their allowance. The fixed caps are not a dollar-denominated spending guarantee. Questions and dashboard context are submitted to OpenAI; verification tokens go to Cloudflare, never to OpenAI. Avoid entering private or identifiable information. The ledger stores daily keyed IP hashes, counters and hashed redeemed verification tokens, not raw IPs or questions.
+No visitor account or access code is required. Turnstile verification is required on the server for each AI request. There are no per-network or global daily restrictions. The existing persistent ledger enforces a shared ceiling of 300 lifetime AI attempts, including earlier pilot attempts. Each verified token may reserve only one attempt. The shared cap is not a dollar-denominated spending guarantee. Questions and dashboard context are submitted to OpenAI; verification tokens go to Cloudflare, never to OpenAI. Avoid entering private or identifiable information. The ledger stores daily keyed IP hashes, counters and hashed redeemed verification tokens, not raw IPs or questions.
 
 ## Software
 

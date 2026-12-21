@@ -1,4 +1,4 @@
-export const LIMITS = Object.freeze({ lifetime: 300, daily: 30, visitorDaily: 3 })
+export const LIMITS = Object.freeze({ lifetime: 300, daily: Infinity, visitorDaily: Infinity })
 export function initQuota(storage) {
   storage.sql.exec('CREATE TABLE IF NOT EXISTS counters (id TEXT PRIMARY KEY, count INTEGER NOT NULL)')
 }
