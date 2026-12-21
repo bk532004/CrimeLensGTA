@@ -1,3 +1,4 @@
+import { beginAnalytics, finishAnalytics } from './analytics.mjs'
 import { verifyTurnstile } from './turnstile.mjs'
 import catalog from './offence-catalog.json' with { type: 'json' }
 import { validatePlan, offenceCode, QUESTION_LIMIT, MIN_YEAR, MAX_YEAR } from '../src/aiPlan.ts'
@@ -64,6 +65,8 @@ function parseContext(c) {
   return {year:c.year, offence_code:c.offence_code, services:c.services}
 }
 export async function handleRequest(req, env, upstreamFetch = fetch, verificationFetch = fetch) {
+  let event = null, usage = null, upstreamStatus = null
+  async function serve() {
   const origin = req.headers.get('Origin')
   const allowed = (env.ALLOWED_ORIGINS || defaultOrigins).split(',').map(s=>s.trim())
   if (!origin || !allowed.includes(origin)) return response({error:'Origin not allowed'},403)
@@ -92,6 +95,7 @@ export async function handleRequest(req, env, upstreamFetch = fetch, verificatio
     const reservation = await ledger.fetch('https://quota.internal/reserve',{method:'POST',body:JSON.stringify({day,visitor,tokenHash})})
     if (reservation.status === 429) return response({error:'Demo allowance reached'},429,origin)
     if (!reservation.ok) return response({error:'AI demo unavailable'},503,origin)
+    event = await beginAnalytics(env, body)
     const payload = {
       model:MODEL, instructions, input:JSON.stringify({question:body.question.trim(),context}),
       store:false, max_output_tokens:700, reasoning:{effort:'low'},
@@ -102,12 +106,18 @@ export async function handleRequest(req, env, upstreamFetch = fetch, verificatio
       method:'POST',headers:{'Authorization':'Bearer '+env.OPENAI_API_KEY,'Content-Type':'application/json'},
       body:JSON.stringify(payload),signal:AbortSignal.timeout(35000),
     })
+    upstreamStatus = upstream.status
     if (!upstream.ok) return response({error:'AI demo unavailable'},502,origin)
     const data = await upstream.json()
+    usage = data?.usage
     if (data.status !== 'completed') return response({error:'AI demo unavailable'},502,origin)
     const content = (data.output ?? []).filter(o=>o.type==='message').flatMap(o=>o.content ?? [])
     if (content.some(c=>c.type==='refusal')) return response({error:'AI demo unavailable'},502,origin)
     const plan = validatePlan(JSON.parse(content.filter(c=>c.type==='output_text').map(c=>c.text).join('')),catalog)
     return response({plan},200,origin)
   } catch { return response({error:'AI demo unavailable'},503,origin) }
+  }
+  const result = await serve()
+  await finishAnalytics(event, result, usage, upstreamStatus)
+  return result
 }

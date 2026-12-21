@@ -50,6 +50,7 @@ export default function AiQuestionForm({ year, violation, selectedService, offen
   const [endpoint, setEndpoint] = useState('')
   const [siteKey, setSiteKey] = useState('')
   const [question, setQuestion] = useState('')
+  const [analyticsConsent, setAnalyticsConsent] = useState(false)
   const [token, setToken] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -109,12 +110,14 @@ export default function AiQuestionForm({ year, violation, selectedService, offen
     inFlight.current = true
     const submitted = question.trim()
     const submittedToken = token
+    const consent = analyticsConsent
+    setAnalyticsConsent(false)
     setToken(''); setBusy(true); setError(''); setResolved(null)
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: submitted, turnstile_token: submittedToken, context: {
+        body: JSON.stringify({ question: submitted, turnstile_token: submittedToken, analytics_consent: consent, context: {
           year, offence_code: offenceCode(violation),
           services: selectedService ? [selectedService] : ['Durham','Halton','Peel','Toronto','York'],
         }}),
@@ -151,7 +154,12 @@ export default function AiQuestionForm({ year, violation, selectedService, offen
         </div>
         <button className="crime-ai-submit" type="submit" disabled={!ready || busy || !question.trim() || !token}><Send size={16}/>{busy?'Interpreting…':'Interpret question'}</button>
       </div>
-      <small>{question.length}/{QUESTION_LIMIT} characters. No daily AI request limit; subject to the shared pilot allowance. Enter only public aggregate-statistics questions. Your question and dashboard context are sent to OpenAI; Cloudflare Turnstile helps prevent abuse. Manual analysis is always available.</small>
+      <label style={{display:'flex',alignItems:'flex-start',gap:8,fontWeight:400}}>
+        <input type="checkbox" style={{width:'auto',marginTop:3}} checked={analyticsConsent} disabled={busy}
+          onChange={e=>setAnalyticsConsent(e.target.checked)} />
+        <span>Optional: allow the project owner to retain this question for service improvement for about 30 days (successful public-statistics questions only). Do not include personal information. Backups may retain text longer.</span>
+      </label>
+      <small>{question.length}/{QUESTION_LIMIT} characters. No daily AI request limit; subject to the shared pilot allowance. Enter only public aggregate-statistics questions. Your question and dashboard context are sent to OpenAI; Cloudflare Turnstile helps prevent abuse. Accepted AI requests are logged privately with outcome, timing and validated comparison details; question wording is saved only with optional consent. Manual analysis is always available.</small>
     </form>
     {error && <p className="crime-ai-error" role="alert">{error}</p>}
     {resolved && <div className="crime-ai-resolved" aria-live="polite">

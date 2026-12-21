@@ -1,3 +1,4 @@
+import { purgeExpiredQuestions } from './analytics.mjs'
 import { DurableObject } from 'cloudflare:workers'
 import { initQuota, reserveQuota } from './quota.mjs'
 import { handleRequest } from './handler.mjs'
@@ -14,4 +15,7 @@ export class QuotaLedger extends DurableObject {
     return Response.json({ok},{status:ok?200:429})
   }
 }
-export default {fetch(request,env) {return handleRequest(request,env)}}
+export default {
+  fetch(request,env) {return handleRequest(request,env)},
+  async scheduled(_event,env,_ctx) {await purgeExpiredQuestions(env)}
+}

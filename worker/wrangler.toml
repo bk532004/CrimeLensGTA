@@ -13,3 +13,11 @@ class_name = "QuotaLedger"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["QuotaLedger"]
+
+[[d1_databases]]
+binding = "ANALYTICS"
+database_name = "crimelens-analytics"
+database_id = "cdc7aea1-04bd-41b2-9c67-c06766b8f895"
+
+[triggers]
+crons = ["0 3 * * *"]

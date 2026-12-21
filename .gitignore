@@ -30,6 +30,7 @@ dist-ssr
 *.backup
 *.dump
 *.sql
+!worker/analytics-schema.sql
 *.gpkg
 *.qgz
 *.shp
@@ -40,3 +41,6 @@ dist-ssr
 .dev.vars
 .dev.vars.*
 .wrangler/
+
+# Keep exported analytics records local
+analytics-exports/
