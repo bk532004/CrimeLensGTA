@@ -34,7 +34,7 @@ function loadTurnstile() {
     if (existing) { existing.ready(() => resolve(existing)); return }
     const script = document.createElement('script')
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-    script.async = true
+    script.async = false
     script.onload = () => {
       const api = turnstileApi()
       if (api) api.ready(() => resolve(api))
