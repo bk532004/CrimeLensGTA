@@ -10,7 +10,7 @@ An independent criminology and data analytics portfolio project by Beniamin Kowa
 - Browser-calculated statistical analyst: select up to three offence categories, one or more services, years and a comparison type; view calculated figures and the underlying evidence rows, and download both as Excel-compatible CSV files.
 - No PostgreSQL, Deno API process, Ollama, model weights, database credentials or account required to use the published dashboard.
 
-The separately maintained local edition uses a PostgreSQL/Deno backend and local Qwen AI for question interpretation. The public edition always provides **explicit analysis controls** and an optional access-code-protected OpenAI question interpretation pilot (see V1_1_SETUP.md). The model returns a validated analysis plan, not statistics. Calculations and chart rendering run in the visitor's browser. The AI feature is disabled unless a separately deployed backend is configured.
+The separately maintained local edition uses a PostgreSQL/Deno backend and local Qwen AI for question interpretation. The public edition always provides **explicit analysis controls** and an optional public, rate-limited OpenAI question interpretation pilot protected by Cloudflare Turnstile (see PUBLIC_AI_SETUP.md). The model returns a validated analysis plan, not statistics. Calculations and chart rendering run in the visitor's browser. The AI feature is disabled unless a separately deployed backend and public Turnstile site key are configured. The free manual analyst remains available if AI allowances are exhausted.
 
 ## Preview locally (Windows/Deno)
 
@@ -64,10 +64,14 @@ The GeoJSON supplied by the project owner was rebuilt from the original download
 - Police-reported statistics are descriptive, not causal estimates, predictions, exact crime locations, or indicators of individual safety. The map displays approximate service-area aggregates, not neighbourhood-level risk.
 - This independent portfolio project is not endorsed by Western University, Statistics Canada, Ontario, any police service or QGIS.
 
+## Public AI availability and privacy
+
+No visitor account or access code is required. Turnstile verification is required on the server for each AI request. At most three paid attempts per connecting-IP hash per UTC day, 30 total attempts per UTC day, and 300 lifetime attempts share the existing persistent quota ledger, including earlier pilot attempts. Shared IP addresses share their allowance. The fixed caps are not a dollar-denominated spending guarantee. Questions and dashboard context are submitted to OpenAI; verification tokens go to Cloudflare, never to OpenAI. Avoid entering private or identifiable information. The ledger stores daily keyed IP hashes, counters and hashed redeemed verification tokens, not raw IPs or questions.
+
 ## Software
 
 React, TypeScript, Vite, Leaflet, React Leaflet, Recharts and Lucide icons. QGIS was used independently for boundary preparation, not embedded or required to operate the site. Third-party software and data remain subject to their respective licences. No separate licence for the original project code has been selected by the project owner yet.
 
 ## Verification
 
-The supplied JSON and five QGIS features are retained byte-for-byte. Automated tests cover the complete year/offence grid, five service identifiers, tested totals and rankings, known cumulative comparisons, missing values, CSV generation and rejected invalid selections. Additional tests cover AI plan validation, mocked API calls, quota enforcement and analysis-specific CSV exports. Run the test and build commands above before deployment. Live API service requires separate deployment and testing. Public hosting is not active until a successful GitHub Pages deployment is complete.
+The supplied JSON and five QGIS features are retained byte-for-byte. Automated tests cover the complete year/offence grid, five service identifiers, tested totals and rankings, known cumulative comparisons, missing values, CSV generation and rejected invalid selections. Additional tests cover AI plan validation, mocked API and verification calls, replay protection, quota enforcement and analysis-specific CSV exports. Run the test and build commands above before deployment. Live API service requires separate deployment and testing. Public hosting is not active until a successful GitHub Pages deployment is complete.

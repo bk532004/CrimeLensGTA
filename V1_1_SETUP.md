@@ -1,3 +1,7 @@
+# Historical private pilot instructions — superseded by PUBLIC_AI_SETUP.md
+
+Do not follow the access-code setup below for the public AI release. The public AI update uses server-validated Turnstile instead.
+
 # CrimeLens GTA v1.1 — update and secure AI pilot
 
 This is a patch for the existing public edition, not a replacement for your local PostgreSQL/Qwen project. Your deployed v1.0 is unchanged. Do not copy this into the original local CrimeLensGTA folder.

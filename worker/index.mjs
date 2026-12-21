@@ -8,9 +8,9 @@ export class QuotaLedger extends DurableObject {
   }
   async fetch(req) {
     if (req.method !== 'POST' || new URL(req.url).pathname !== '/reserve') return new Response(null,{status:404})
-    const {day,visitor} = await req.json()
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !/^[a-f0-9]{64}$/.test(visitor)) return new Response(null,{status:400})
-    const ok = reserveQuota(this.ctx.storage,day,visitor)
+    const {day,visitor,tokenHash} = await req.json()
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !/^[a-f0-9]{64}$/.test(visitor) || !/^[a-f0-9]{64}$/.test(tokenHash)) return new Response(null,{status:400})
+    const ok = reserveQuota(this.ctx.storage,day,visitor,tokenHash)
     return Response.json({ok},{status:ok?200:429})
   }
 }

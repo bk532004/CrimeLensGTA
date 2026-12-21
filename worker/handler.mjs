@@ -1,3 +1,4 @@
+import { verifyTurnstile } from './turnstile.mjs'
 import catalog from './offence-catalog.json' with { type: 'json' }
 import { validatePlan, offenceCode, QUESTION_LIMIT, MIN_YEAR, MAX_YEAR } from '../src/aiPlan.ts'
 import { SERVICES } from '../src/analysisFacts.ts'
@@ -50,12 +51,7 @@ async function boundedJson(req) {
 async function digest(value) {
   return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)))
 }
-async function equalSecret(a,b) {
-  const [x,y] = await Promise.all([digest(a), digest(b)])
-  let diff = 0
-  for (let i=0;i<x.length;i++) diff |= x[i]^y[i]
-  return diff === 0
-}
+
 async function visitorKey(secret, day, ip) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), {name:'HMAC',hash:'SHA-256'}, false, ['sign'])
   const mac = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(day+'\n'+ip))
@@ -67,7 +63,7 @@ function parseContext(c) {
       c.services.some(s=>!SERVICES.includes(s)) || new Set(c.services).size !== c.services.length) throw Error()
   return {year:c.year, offence_code:c.offence_code, services:c.services}
 }
-export async function handleRequest(req, env, upstreamFetch = fetch) {
+export async function handleRequest(req, env, upstreamFetch = fetch, verificationFetch = fetch) {
   const origin = req.headers.get('Origin')
   const allowed = (env.ALLOWED_ORIGINS || defaultOrigins).split(',').map(s=>s.trim())
   if (!origin || !allowed.includes(origin)) return response({error:'Origin not allowed'},403)
@@ -76,21 +72,24 @@ export async function handleRequest(req, env, upstreamFetch = fetch) {
     'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'300','Vary':'Origin','Cache-Control':'no-store'
   }})
   if (req.method !== 'POST') return response({error:'Method not allowed'},405,origin)
-  if (!env.OPENAI_API_KEY || typeof env.DEMO_ACCESS_CODE !== 'string' || env.DEMO_ACCESS_CODE.length < 16 || env.DEMO_ACCESS_CODE.length > 128 || !env.QUOTA) return response({error:'AI demo unavailable'},503,origin)
+  if (!env.OPENAI_API_KEY || typeof env.TURNSTILE_SECRET_KEY !== 'string' || !env.TURNSTILE_SECRET_KEY.trim() || typeof env.DEMO_ACCESS_CODE !== 'string' || env.DEMO_ACCESS_CODE.length < 16 || env.DEMO_ACCESS_CODE.length > 128 || !env.QUOTA) return response({error:'AI demo unavailable'},503,origin)
   if (!/^application\/json(?:;|$)/i.test(req.headers.get('content-type') || '')) return response({error:'Invalid request'},400,origin)
   let body, context
   try {
     body = await boundedJson(req)
-    if (!body || typeof body.access_code !== 'string' || body.access_code.length > 128) throw Error()
+    if (!body || typeof body.turnstile_token !== 'string' || !body.turnstile_token.trim() || body.turnstile_token.length > 2048) throw Error()
     if (typeof body.question !== 'string' || !body.question.trim() || body.question.length > QUESTION_LIMIT) throw Error()
     context = parseContext(body.context)
   } catch { return response({error:'Invalid request'},400,origin) }
-  if (!await equalSecret(body.access_code,env.DEMO_ACCESS_CODE)) return response({error:'Invalid access code'},401,origin)
+  try {
+    if (!await verifyTurnstile(body.turnstile_token,env.TURNSTILE_SECRET_KEY,origin,verificationFetch)) return response({error:'Verification rejected'},403,origin)
+  } catch { return response({error:'Verification unavailable'},503,origin) }
   try {
     const day = new Date().toISOString().slice(0,10)
     const visitor = await visitorKey(env.DEMO_ACCESS_CODE, day, req.headers.get('CF-Connecting-IP') || 'unknown')
     const ledger = env.QUOTA.get(env.QUOTA.idFromName('crimelens-v1'))
-    const reservation = await ledger.fetch('https://quota.internal/reserve',{method:'POST',body:JSON.stringify({day,visitor})})
+    const tokenHash = Array.from(await digest(body.turnstile_token), b=>b.toString(16).padStart(2,'0')).join('')
+    const reservation = await ledger.fetch('https://quota.internal/reserve',{method:'POST',body:JSON.stringify({day,visitor,tokenHash})})
     if (reservation.status === 429) return response({error:'Demo allowance reached'},429,origin)
     if (!reservation.ok) return response({error:'AI demo unavailable'},503,origin)
     const payload = {
