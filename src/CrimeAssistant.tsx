@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react'
-import { BarChart3, Send, Database, Plus, X } from 'lucide-react'
+import { BarChart3, Send, Database, Plus, X, Download } from 'lucide-react'
 import './CrimeAssistant.css'
 import OffenceFilter from './OffenceFilter'
+import AiQuestionForm from './AiQuestionForm'
+import { downloadAnalysisCsv } from './csvExport'
 import { analyse, MODES, type AnalysisMode, type AnalysisRequest, type AnalysisResult } from './publicAnalysis'
 import type { CrimeDataset } from './publicData'
 import { SERVICES } from './analysisFacts'
@@ -45,6 +47,7 @@ export default function CrimeAssistant({ year, violation, selectedService, datas
   const [revision, setRevision] = useState(0)
   const [result, setResult] = useState<AnalysisResult | null>(null)
   const [error, setError] = useState('')
+  const [aiQuestion, setAiQuestion] = useState('')
   const years = dataset?.metadata.years ?? [2015, 2025]
   const offences = dataset?.metadata.violations ?? [violation]
   const codes = (code: string) => offences.find(v => v.endsWith(`[${code}]`))
@@ -54,6 +57,7 @@ export default function CrimeAssistant({ year, violation, selectedService, datas
   const request: AnalysisRequest = { mode, violations, services, startYear, endYear }
 
   function calculate(value: AnalysisRequest) {
+    setAiQuestion('')
     setError('')
     if (!dataset || !ready) return
     try {
@@ -75,7 +79,7 @@ export default function CrimeAssistant({ year, violation, selectedService, datas
     setEndYear(value.endYear)
     setRevision(r => r + 1)
     if (run) calculate(value)
-    else { setResult(null); setError('') }
+    else { setResult(null); setError(''); setAiQuestion('') }
   }
   function addOffence() {
     const option = offences.find(item => !violations.includes(item))
@@ -99,7 +103,7 @@ export default function CrimeAssistant({ year, violation, selectedService, datas
             <p>Compare offences, police services and historical crime rates.</p>
           </div>
         </div>
-        <span className="crime-ai-local"><span aria-hidden="true" /> Browser-calculated · no AI server</span>
+        <span className="crime-ai-local"><span aria-hidden="true" /> Browser-calculated statistics</span>
       </div>
       <div className="crime-ai-context">
         <div className="public-context-row">
@@ -109,8 +113,9 @@ export default function CrimeAssistant({ year, violation, selectedService, datas
             startYear: 2015, endYear: year,
           }, false)}>Use dashboard filters</button>
         </div>
-        <small>Choose an explicit comparison below. The public edition calculates from the published data snapshot; the local edition retains its Qwen AI question interface.</small>
+        <small>Manual analysis runs entirely in your browser. The optional AI pilot interprets questions but never generates numerical findings.</small>
       </div>
+      <AiQuestionForm year={year} violation={violation} selectedService={selectedService} offences={offences} ready={ready} onApply={(value, question) => { apply(value, true); setAiQuestion(question) }} />
       <div className="crime-ai-examples">
         <span>One-click comparisons:</span>
         <button type="button" disabled={!ready} onClick={() => apply({ mode: 'highest', violations: [violation], services: [...SERVICES], startYear: year, endYear: year }, true)}>
@@ -185,6 +190,7 @@ export default function CrimeAssistant({ year, violation, selectedService, datas
             </div>
             <button type="button" className="small-button" onClick={() => setResult(null)}>Clear answer</button>
           </div>
+          {aiQuestion && <p className="crime-ai-note"><strong>OpenAI-interpreted question:</strong> {aiQuestion} — Numerical findings are calculated in this browser.</p>}
           {changed && <p className="crime-ai-note">Your analysis selections have changed. Run the analysis again to update these results.</p>}
           <div className="crime-ai-resolved">
             <strong>Offences actually analysed</strong>
@@ -195,6 +201,10 @@ export default function CrimeAssistant({ year, violation, selectedService, datas
           <div className="crime-ai-facts">
             <h3>Calculated figures</h3>
             <p>Rates per 100,000 population. Period changes are cumulative; annual changes compare the end year with its previous calendar year.</p>
+            <div className="public-analysis-downloads">
+              <button type="button" className="small-button" onClick={() => downloadAnalysisCsv(result, "figures")}><Download size={15}/> Calculated figures CSV</button>
+              <button type="button" className="small-button" disabled={!result.records.length} onClick={() => downloadAnalysisCsv(result, "records")}><Download size={15}/> Source records CSV</button>
+            </div>
             <div className="crime-ai-facts-scroll">
               <table aria-label="Calculated figures">
                 <thead><tr>

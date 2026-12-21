@@ -1,4 +1,4 @@
-# CrimeLens GTA — Public Edition
+# CrimeLens GTA — Public Edition (v1.1)
 
 An independent criminology and data analytics portfolio project by Beniamin Kowal. Explore police-reported crime rates and incident counts from 2015–2025 across Toronto, Peel, York, Durham and Halton. This edition uses a **fixed, public-data snapshot**, not a live incident feed or a police reporting system.
 
@@ -7,10 +7,10 @@ An independent criminology and data analytics portfolio project by Beniamin Kowa
 - Interactive Leaflet map with five police-service-area approximations and region selection.
 - Search and select 312 published offence categories; choose any of the eleven reference years.
 - Historical rate charts, police-service comparison table and CSV downloads.
-- Browser-calculated statistical analyst: select up to three offence categories, one or more services, years and a comparison type; view calculated figures and the underlying evidence rows.
+- Browser-calculated statistical analyst: select up to three offence categories, one or more services, years and a comparison type; view calculated figures and the underlying evidence rows, and download both as Excel-compatible CSV files.
 - No PostgreSQL, Deno API process, Ollama, model weights, database credentials or account required to use the published dashboard.
 
-The separately maintained local edition uses a PostgreSQL/Deno backend and local Qwen AI for question interpretation. The public edition intentionally uses **explicit analysis controls**, not an AI chatbot. Calculations and chart rendering run in the visitor's browser.
+The separately maintained local edition uses a PostgreSQL/Deno backend and local Qwen AI for question interpretation. The public edition always provides **explicit analysis controls** and an optional access-code-protected OpenAI question interpretation pilot (see V1_1_SETUP.md). The model returns a validated analysis plan, not statistics. Calculations and chart rendering run in the visitor's browser. The AI feature is disabled unless a separately deployed backend is configured.
 
 ## Preview locally (Windows/Deno)
 
@@ -29,7 +29,7 @@ Open http://127.0.0.1:4173/. Nothing else needs to be running. Press Ctrl+C to s
 If you use Node.js 24 instead:
 ```sh
 npm ci
-node --test tests/public-data.test.mjs
+node --test tests/*.test.mjs
 npm run build
 npm run preview
 ```
@@ -53,7 +53,7 @@ The JSON snapshot has 17,145 aggregate records for the five services and 312 off
 
 **Boundaries** — Source: [Ontario Municipal Boundaries, Lower and Single Tier](https://data.ontario.ca/dataset/municipal-boundaries/resource/82ce5025-bb37-43bd-8791-2a5eebed329a). Contains information licensed under the [Open Government Licence – Ontario](https://www.ontario.ca/page/open-government-licence-ontario).
 
-The GeoJSON supplied by the project owner was rebuilt from the original downloaded municipal shapefile with QGIS 3.44.16 on December 19, 2026. It selects 24 municipalities (27 land features including three separate island features), groups them by police-service identifier, excludes water polygons and Caledon (OPP), dissolves to five multipart regions and exports to WGS 84 (EPSG:4326), retaining only the service name and identifier. The original boundary dataset's exact downloaded version has not been independently verified; confirm that the shapefile came from the cited Ontario open-data source before public deployment. These are municipal land-based approximations, not official police jurisdiction polygons.
+The GeoJSON supplied by the project owner was rebuilt from the original downloaded municipal shapefile with QGIS 3.44.16 on December 19, 2026. It selects 24 municipalities (27 land features including three separate island features), groups them by police-service identifier, excludes water polygons and Caledon (OPP), dissolves to five multipart regions and exports to WGS 84 (EPSG:4326), retaining only the service name and identifier. The original shapefile's field names, feature count (685), and sampled OGF identifiers matched the Ontario open-data catalogue; the exact download version was not independently verified. These are municipal land-based approximations, not official police jurisdiction polygons.
 
 ## Methods and limitations
 
@@ -70,4 +70,4 @@ React, TypeScript, Vite, Leaflet, React Leaflet, Recharts and Lucide icons. QGIS
 
 ## Verification
 
-The supplied JSON and five QGIS features are retained byte-for-byte. Automated tests cover the complete year/offence grid, five service identifiers, tested totals and rankings, known cumulative comparisons, missing values, CSV generation and rejected invalid selections. Run the test and build commands above before deployment. Public hosting is not active until a successful GitHub Pages deployment is complete.
+The supplied JSON and five QGIS features are retained byte-for-byte. Automated tests cover the complete year/offence grid, five service identifiers, tested totals and rankings, known cumulative comparisons, missing values, CSV generation and rejected invalid selections. Additional tests cover AI plan validation, mocked API calls, quota enforcement and analysis-specific CSV exports. Run the test and build commands above before deployment. Live API service requires separate deployment and testing. Public hosting is not active until a successful GitHub Pages deployment is complete.

@@ -22,7 +22,7 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: node --test tests/public-data.test.mjs
+      - run: node --test tests/*.test.mjs
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

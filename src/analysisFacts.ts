@@ -213,6 +213,6 @@ export function verifiedAnalysisAnswer(question: string, facts: Fact[], rows: Cr
     sections.push("Period changes compare the start and end years. Annual changes compare each published year with its previous calendar year. These are descriptive comparisons, not tests of statistical significance.");
   }
   if (groupFacts(facts).length > 1) sections.push("Offence categories are compared separately, not added together.");
-  sections.push("Source: Statistics Canada, Table 35-10-0180-01. All numerical findings are calculated in this browser from the published-data snapshot; no language model is used.");
+  sections.push("Source: Statistics Canada, Table 35-10-0180-01. All numerical findings are calculated in this browser from the published-data snapshot; no language model generates the numerical findings.");
   return sections.join("\n\n");
 }

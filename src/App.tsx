@@ -349,7 +349,7 @@ function App() {
           <strong>Data and methodology</strong>
           <p>Adapted from Statistics Canada, <a href="https://doi.org/10.25318/3510018001-eng">Table 35-10-0180-01</a>, Incident-based crime statistics, by detailed violations, police services in Ontario, reference years 2015–2025 (snapshot exported December 19, 2026). This does not constitute an endorsement by Statistics Canada of this product.</p>
           <p>Boundaries derived independently using QGIS from <a href="https://data.ontario.ca/dataset/municipal-boundaries">Ontario municipal boundaries (lower- and single-tier)</a>. Contains information licensed under the <a href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence – Ontario</a>. Municipal land-based approximations, not official police jurisdictions; Caledon is excluded from Peel. Rates describe police-reported incidents, not neighbourhood risk or exact incident locations.</p>
-          <p>Independent portfolio project. Public-data snapshot, not a live police feed; analysis runs in the browser without a language model. Not affiliated with or endorsed by any police service.</p>
+          <p>Independent portfolio project. Public-data snapshot, not a live police feed; analysis runs in the browser; optional AI interprets questions only. Not affiliated with or endorsed by any police service.</p>
         </footer>
       </main>
     </div>

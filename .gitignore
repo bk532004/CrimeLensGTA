@@ -37,3 +37,6 @@ dist-ssr
 *.dbf
 *.prj
 *.cpg
+.dev.vars
+.dev.vars.*
+.wrangler/

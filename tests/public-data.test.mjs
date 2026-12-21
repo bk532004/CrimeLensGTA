@@ -48,7 +48,7 @@ test('four historical trend calculations agree with the local accuracy patch', (
   assert.equal(facts.get(fraud+' Toronto').cumulative_change_pct,69.79)
   assert.equal(facts.get(fraud+' Peel').published_annual_change_pct,5.68)
   assert.match(result.answer,/\+5\.68%/)
-  assert.match(result.answer,/no language model is used/)
+  assert.match(result.answer,/no language model generates the numerical findings/)
 })
 test('single-year comparisons, rankings, increases and declines', () => {
   const request={mode:'compare',violations:[vehicle,fraud],services:['Toronto'],startYear:2025,endYear:2025}
